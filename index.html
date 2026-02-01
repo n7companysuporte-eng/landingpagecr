@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stocky • Controle de Estoque Inteligente</title>
+
+<style>
+:root {
+  --roxo: #6c2bd9;
+  --roxo-claro: #e6dfff;
+  --preto: #111;
+  --cinza: #666;
+  --branco: #fff;
+  --verde: #2ecc71;
+  --sombra: rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--roxo-claro);
+  color: var(--preto);
+  scroll-behavior: smooth;
+}
+
+header {
+  height: 100vh;
+  background: linear-gradient(135deg, #6c2bd9, #4b1fa6);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+header svg {
+  width: 100px;
+  margin-bottom: 20px;
+  animation: logoPulse 2s infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+header h1 {
+  font-size: 52px;
+  margin-bottom: 16px;
+  animation: fadeUp 1s ease forwards;
+}
+
+header p {
+  font-size: 20px;
+  max-width: 550px;
+  margin-bottom: 40px;
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.3s;
+}
+
+header button {
+  padding: 18px 50px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: var(--branco);
+  color: var(--roxo);
+  transition: 0.4s;
+}
+
+header button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 38px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 20px 40px var(--sombra);
+  transition: 0.4s;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  color: var(--roxo);
+}
+
+.card p {
+  font-size: 16px;
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+.cta-section {
+  background: var(--roxo);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  border-radius: 32px;
+  margin: 60px 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.cta-section h2 {
+  color: white;
+  margin-bottom: 32px;
+  font-size: 36px;
+}
+
+.cta-section button {
+  background: white;
+  color: var(--roxo);
+  padding: 18px 50px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cta-section button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+footer {
+  background: var(--preto);
+  color: #bbb;
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 14px;
+}
+
+/* Animations on scroll */
+@keyframes slideUp {
+  from { opacity:0; transform: translateY(40px); }
+  to { opacity:1; transform: translateY(0); }
+}
+.card {
+  opacity: 0;
+  animation: slideUp 0.8s ease forwards;
+}
+
+.card:nth-child(1){animation-delay:0.1s;}
+.card:nth-child(2){animation-delay:0.2s;}
+.card:nth-child(3){animation-delay:0.3s;}
+.card:nth-child(4){animation-delay:0.4s;}
+.card:nth-child(5){animation-delay:0.5s;}
+.card:nth-child(6){animation-delay:0.6s;}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header>
+  <svg viewBox="0 0 64 64">
+    <rect x="6" y="6" width="52" height="52" rx="14" fill="white"/>
+    <rect x="18" y="18" width="28" height="28" rx="6" fill="#6c2bd9"/>
+    <path d="M18 28h28M18 36h28" stroke="white" stroke-width="2"/>
+  </svg>
+  <h1>Stocky</h1>
+  <p>Controle inteligente do seu estoque em um só lugar.<br>
+  Organize entradas, saídas, categorias e relatórios profissionais com apenas alguns cliques.</p>
+  <button onclick="window.location.href='#cta'">Comece Agora</button>
+</header>
+
+<!-- BENEFÍCIOS -->
+<section>
+  <h2>Por que escolher o Stocky?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Gestão Simples</h3>
+      <p>Sem planilhas complexas ou softwares complicados. Tudo na palma da mão.</p>
+    </div>
+    <div class="card">
+      <h3>Relatórios Profissionais</h3>
+      <p>Gere PDF detalhado ou envie para WhatsApp com dados precisos.</p>
+    </div>
+    <div class="card">
+      <h3>Controle Completo</h3>
+      <p>Entrada, saída e estoque por categoria. Histórico sempre salvo.</p>
+    </div>
+    <div class="card">
+      <h3>Design Intuitivo</h3>
+      <p>Visual moderno e fluído, perfeito para desktop e celular.</p>
+    </div>
+    <div class="card">
+      <h3>Análise por Período</h3>
+      <p>Veja exatamente o que entrou e saiu em qualquer intervalo de tempo.</p>
+    </div>
+    <div class="card">
+      <h3>Seguro & Persistente</h3>
+      <p>Todos os dados são salvos no navegador, sempre disponíveis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <h2>Pronto para transformar a gestão do seu estoque?</h2>
+  <button onclick="window.location.href='/app'">Acessar o Stocky Agora</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Stocky • Controle de Estoque Inteligente • Todos os direitos reservados
+</footer>
+
+</body>
+</html>
